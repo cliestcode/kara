@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="155.65527"
+   height="134.82391"
+   viewBox="0 0 41.183791 35.67216"
+   version="1.1"
+   id="svg1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     showborder="false"
+     borderlayer="false"
+     showgrid="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="-74.667419"
+       originy="-81.053291"
+       spacingx="0.26458333"
+       spacingy="0.26458333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true"
+       dotted="false" />
+    <inkscape:page
+       x="0"
+       y="0"
+       width="41.183792"
+       height="35.672161"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-74.667419,-81.053291)">
+    <g
+       id="g5"
+       transform="translate(0.67992529,-5.9453144)"
+       inkscape:export-filename="Karalogo.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96">
+      <g
+         id="g4"
+         transform="matrix(1.0093551,0,0,1.0093551,-34.647353,7.9815105)">
+        <g
+           id="g3"
+           transform="matrix(0.49875871,0,0,0.49875871,96.266833,48.448742)"
+           inkscape:export-filename="karaicon"
+           inkscape:export-xdpi="96"
+           inkscape:export-ydpi="96">
+          <rect
+             style="fill:#e89500;fill-opacity:1;stroke-width:0.25227"
+             id="rect1"
+             width="52.916664"
+             height="52.916664"
+             x="82.053093"
+             y="-0.26591387"
+             ry="4.8106055"
+             transform="rotate(44.999997)" />
+          <rect
+             style="fill:#0e0648;fill-opacity:1;stroke-width:0.25227"
+             id="rect2"
+             width="52.916664"
+             height="52.916664"
+             x="89.794693"
+             y="-8.007513"
+             ry="4.8106055"
+             transform="rotate(44.999997)" />
+        </g>
+        <text
+           xml:space="preserve"
+           style="font-weight:900;font-size:50.8px;font-family:Montserrat;-inkscape-font-specification:'Montserrat Heavy';writing-mode:lr-tb;direction:ltr;fill:#0e0648;fill-opacity:1;stroke-width:0.264583"
+           x="150.99496"
+           y="112.8973"
+           id="text3"><tspan
+             sodipodi:role="line"
+             id="tspan3"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:50.8px;font-family:Bingo;-inkscape-font-specification:Bingo;stroke-width:0.264583"
+             x="150.99496"
+             y="112.8973">Kara</tspan></text>
+      </g>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.96182px;font-family:Montserrat;-inkscape-font-specification:Montserrat;writing-mode:lr-tb;direction:ltr;display:none;fill:#0e0648;fill-opacity:1;stroke-width:0.240048"
+         x="73.943909"
+         y="134.83824"
+         id="text4"><tspan
+           sodipodi:role="line"
+           id="tspan4"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.96182px;font-family:Montserrat;-inkscape-font-specification:Montserrat;stroke-width:0.240048"
+           x="0"
+           y="0">SCHOOL MANAGEMENT SYSTEM</tspan></text>
+    </g>
+  </g>
+</svg>
