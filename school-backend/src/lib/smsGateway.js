@@ -18,14 +18,16 @@ function formatPhone(phone) {
 function isEnabled() {
   return !!(
     process.env.SMS_GATEWAY_URL &&
-    process.env.SMS_GATEWAY_URL !== "http://phone-ip:8080"
+    process.env.SMS_GATEWAY_URL !== "http://phone-ip:8080" &&
+    process.env.SMS_GATEWAY_USER &&
+    process.env.SMS_GATEWAY_PASS
   );
 }
 
 // Build Basic Auth header
 function getAuthHeader() {
-  const user = process.env.SMS_GATEWAY_USER;
-  const pass = process.env.SMS_GATEWAY_PASS;
+  const user = process.env.SMS_GATEWAY_USER || "";
+  const pass = process.env.SMS_GATEWAY_PASS || "";
   return "Basic " + Buffer.from(`${user}:${pass}`).toString("base64");
 }
 

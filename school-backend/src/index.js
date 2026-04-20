@@ -44,6 +44,8 @@ const smsGatewayRoutes = require("./routes/smsGatewayRoutes");
 const idCardRoutes = require("./routes/idCardRoutes");
 const searchRoutes = require("./routes/searchRoutes");
 const schoolRoutes = require("./routes/schoolRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const smsRetryWorker = require("./lib/smsRetryWorker");
 
 const app = express();
 
@@ -89,6 +91,7 @@ app.use("/api/email-settings", emailSettingsRoutes);
 app.use("/api/sms-gateway", smsGatewayRoutes);
 app.use("/api/id-card", idCardRoutes);
 app.use("/api/school", schoolRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Basic info
 app.get("/", (req, res) => {
@@ -119,11 +122,13 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  smsRetryWorker.start();
 });
 
 // Graceful shutdown
 async function shutdown(signal) {
   console.log(`${signal} received — shutting down gracefully`);
+  smsRetryWorker.stop();
   server.close(async () => {
     await prisma.$disconnect();
     console.log("Server and DB connections closed");

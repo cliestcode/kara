@@ -107,6 +107,8 @@ model Student {
   enrollmentNo String       @unique
   classId      String?
   parentId     String?
+  grade        Int?
+  examNumber   String?
   class        Class?       @relation(fields: [classId], references: [id], onDelete: SetNull)
   parent       User?        @relation("ParentToStudent", fields: [parentId], references: [id], onDelete: SetNull)
   attendances  Attendance[]

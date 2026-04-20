@@ -2,49 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import api from "../api/axios";
 
 export default function SchoolSettings() {
-  // ...existing code...
-  // Upload handlers must be defined after state
-  const handleLogoUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    setLogoUploading(true);
-    setError("");
-    const formData = new FormData();
-    formData.append("logo", file);
-    try {
-      const res = await api.post("/school/logo", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      setLogoUrl(res.data.logoUrl);
-      setSuccess("Logo uploaded successfully.");
-    } catch (err) {
-      setError(err.response?.data?.error || "Failed to upload logo.");
-    } finally {
-      setLogoUploading(false);
-      logoInputRef.current.value = "";
-    }
-  };
-
-  const handleCoatUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    setCoatUploading(true);
-    setError("");
-    const formData = new FormData();
-    formData.append("logo", file);
-    try {
-      const res = await api.post("/school/coat-of-arms", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      setCoatOfArmsUrl(res.data.coatOfArmsUrl);
-      setSuccess("Coat of arms uploaded successfully.");
-    } catch (err) {
-      setError(err.response?.data?.error || "Failed to upload coat of arms.");
-    } finally {
-      setCoatUploading(false);
-      coatInputRef.current.value = "";
-    }
-  };
   const [form, setForm] = useState({
     schoolName: "",
     schoolAddress: "",
@@ -90,6 +47,44 @@ export default function SchoolSettings() {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleLogoUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setLogoUploading(true);
+    setError("");
+    const formData = new FormData();
+    formData.append("logo", file);
+    try {
+      const res = await api.post("/school/logo", formData);
+      setLogoUrl(res.data.logoUrl);
+      setSuccess("Logo uploaded successfully.");
+    } catch (err) {
+      setError(err.response?.data?.error || "Failed to upload logo.");
+    } finally {
+      setLogoUploading(false);
+      if (logoInputRef.current) logoInputRef.current.value = "";
+    }
+  };
+
+  const handleCoatUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setCoatUploading(true);
+    setError("");
+    const formData = new FormData();
+    formData.append("logo", file);
+    try {
+      const res = await api.post("/school/coat-of-arms", formData);
+      setCoatOfArmsUrl(res.data.coatOfArmsUrl);
+      setSuccess("Coat of arms uploaded successfully.");
+    } catch (err) {
+      setError(err.response?.data?.error || "Failed to upload coat of arms.");
+    } finally {
+      setCoatUploading(false);
+      if (coatInputRef.current) coatInputRef.current.value = "";
+    }
   };
 
   const handleSubmit = async (e) => {

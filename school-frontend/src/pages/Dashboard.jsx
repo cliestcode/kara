@@ -475,7 +475,7 @@ export default function Dashboard() {
                     <p className="text-sm text-gray-600">
                       {t.startTime} - {t.endTime}
                     </p>
-                    <p className="text-xs text-gray-400">Room {t.room}</p>
+                    {t.room && <p className="text-xs text-gray-400">Room {t.room}</p>}
                   </div>
                 </div>
               ))}

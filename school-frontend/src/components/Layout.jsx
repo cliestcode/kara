@@ -1,7 +1,8 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Link, useLocation, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { searchAll } from "../api/search";
+import api from "../api/axios";
 import {
   LayoutDashboard,
   Users,
@@ -144,11 +145,37 @@ function Layout() {
   const [pwSuccess, setPwSuccess] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const notifRef = useRef();
-  const [notifications, setNotifications] = useState([
-    { id: 1, text: "Welcome to the system!", time: "Just now" },
-    { id: 2, text: "Your profile was updated.", time: "2 hours ago" },
-    { id: 3, text: "New announcement posted.", time: "Yesterday" },
-  ]);
+  const [notifications, setNotifications] = useState([]);
+  const [notifDismissed, setNotifDismissed] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("dismissed_notifs") || "[]"); } catch { return []; }
+  });
+
+  const fetchNotifications = useCallback(async () => {
+    try {
+      const res = await api.get("/notifications");
+      const items = res.data.items || [];
+      setNotifications(items.filter((n) => !notifDismissed.includes(n.id)));
+    } catch {
+      // silently fail — notifications are non-critical
+    }
+  }, [notifDismissed]);
+
+  useEffect(() => { fetchNotifications(); }, [fetchNotifications]);
+
+  const dismissNotif = (id) => {
+    const next = [...notifDismissed, id];
+    setNotifDismissed(next);
+    localStorage.setItem("dismissed_notifs", JSON.stringify(next));
+    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  };
+
+  const clearAllNotifs = () => {
+    const ids = notifications.map((n) => n.id);
+    const next = [...notifDismissed, ...ids];
+    setNotifDismissed(next);
+    localStorage.setItem("dismissed_notifs", JSON.stringify(next));
+    setNotifications([]);
+  };
   // Search logic
   useEffect(() => {
     if (!searchQuery) {
@@ -388,7 +415,11 @@ function Layout() {
                 ref={notifRef}
               >
                 <Bell size={19} className="text-gray-500" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full animate-pulse-dot" />
+                {notifications.length > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse-dot">
+                    {notifications.length > 9 ? "9+" : notifications.length}
+                  </span>
+                )}
               </button>
               {/* Notification Dropdown */}
               {notifOpen && (

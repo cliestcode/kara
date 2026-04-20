@@ -32,6 +32,8 @@ function Students() {
     phone: "",
     parentFullName: "",
     parentPhone: "",
+    grade: "",
+    examNumber: "",
   });
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
@@ -96,6 +98,8 @@ function Students() {
         if (form.parentFullName)
           fd.append("parentFullName", form.parentFullName);
         if (form.parentPhone) fd.append("parentPhone", form.parentPhone);
+        fd.append("grade", form.grade);
+        fd.append("examNumber", form.examNumber);
         await api.put(`/students/${modal.data.id}`, fd);
       } else {
         // CREATE student logic
@@ -115,6 +119,8 @@ function Students() {
         if (form.parentFullName)
           fd.append("parentFullName", form.parentFullName);
         if (form.parentPhone) fd.append("parentPhone", form.parentPhone);
+        if (form.grade) fd.append("grade", form.grade);
+        if (form.examNumber) fd.append("examNumber", form.examNumber);
         await api.post("/students", fd);
       }
       setModal({ open: false, data: null });
@@ -129,6 +135,8 @@ function Students() {
         phone: "",
         parentFullName: "",
         parentPhone: "",
+        grade: "",
+        examNumber: "",
       });
       setPhotoFile(null);
       setPhotoPreview(null);
@@ -170,6 +178,8 @@ function Students() {
       phone: p?.phone || "",
       parentFullName: s.parent?.profile?.fullName || "",
       parentPhone: s.parent?.profile?.phone || "",
+      grade: s.grade != null ? String(s.grade) : "",
+      examNumber: s.examNumber || "",
     });
     setPhotoFile(null);
     setPhotoPreview(p?.avatarUrl || null);
@@ -187,6 +197,8 @@ function Students() {
       nrcNumber: "",
       parentFullName: "",
       parentPhone: "",
+      grade: "",
+      examNumber: "",
     });
     setPhotoFile(null);
     setPhotoPreview(null);
@@ -633,17 +645,24 @@ function Students() {
                 <div className="flex gap-2 mt-2">
                   <button
                     onClick={async () => {
-                      // Validate required fields for ID card
-                      if (!s.user?.profile?.avatarUrl || !s.enrollmentNo) {
-                        showError(
-                          "Student must have a passport photo and enrollment number to generate ID card.",
-                        );
-                        return;
+                      try {
+                        setIdCardLoading(true);
+                        const token = localStorage.getItem("token");
+                        const res = await fetch(`/api/id-card/${s.id}/image`, {
+                          headers: { Authorization: `Bearer ${token}` },
+                        });
+                        if (!res.ok) {
+                          const body = await res.json().catch(() => ({}));
+                          throw new Error(body.error || "Failed to generate preview");
+                        }
+                        const blob = await res.blob();
+                        const url = URL.createObjectURL(blob);
+                        setIdCardPreview(url);
+                      } catch (e) {
+                        showError(e.message || "Failed to generate ID card preview");
+                      } finally {
+                        setIdCardLoading(false);
                       }
-                      setIdCardLoading(true);
-                      // The image endpoint is not available. Optionally, show an alert or disable this feature.
-                      showError("ID card image preview is not available.");
-                      setIdCardLoading(false);
                     }}
                     className="px-3 py-2 bg-[#0E0648] text-white rounded-lg text-sm font-medium hover:bg-[#1a0f6e] transition-colors"
                     disabled={idCardLoading}
@@ -663,7 +682,10 @@ function Students() {
                         const res = await fetch(`/api/id-card/${s.id}/pdf`, {
                           headers: { Authorization: `Bearer ${token}` },
                         });
-                        if (!res.ok) throw new Error("Failed to download PDF");
+                        if (!res.ok) {
+                          const body = await res.json().catch(() => ({}));
+                          throw new Error(body.error || "Failed to download PDF");
+                        }
                         const blob = await res.blob();
                         const url = window.URL.createObjectURL(blob);
                         const a = document.createElement("a");
@@ -934,6 +956,53 @@ function Students() {
                   : []
               }
             />
+          </div>
+          {/* Examination Section */}
+          <div className="border-t border-gray-100 pt-3 mt-1">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+              Examination (Grades 7, 9 &amp; 12)
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Grade
+                </label>
+                <Select
+                  value={form.grade}
+                  onChange={(e) => setForm({ ...form, grade: e.target.value, examNumber: e.target.value && !["7","9","12"].includes(e.target.value) ? "" : form.examNumber })}
+                  placeholder="— Grade —"
+                  options={[
+                    { value: "1", label: "Grade 1" },
+                    { value: "2", label: "Grade 2" },
+                    { value: "3", label: "Grade 3" },
+                    { value: "4", label: "Grade 4" },
+                    { value: "5", label: "Grade 5" },
+                    { value: "6", label: "Grade 6" },
+                    { value: "7", label: "Grade 7" },
+                    { value: "8", label: "Grade 8" },
+                    { value: "9", label: "Grade 9" },
+                    { value: "10", label: "Grade 10" },
+                    { value: "11", label: "Grade 11" },
+                    { value: "12", label: "Grade 12" },
+                  ]}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Exam Number
+                  {["7","9","12"].includes(form.grade) && (
+                    <span className="text-[#E89500] ml-1 text-xs">(shown on ID)</span>
+                  )}
+                </label>
+                <input
+                  value={form.examNumber}
+                  onChange={(e) => setForm({ ...form, examNumber: e.target.value })}
+                  placeholder={["7","9","12"].includes(form.grade) ? `Grade ${form.grade} exam no.` : "Select grade 7, 9 or 12"}
+                  disabled={!["7","9","12"].includes(form.grade)}
+                  className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#E89500]/20 disabled:bg-gray-50 disabled:text-gray-400"
+                />
+              </div>
+            </div>
           </div>
           <button
             type="submit"

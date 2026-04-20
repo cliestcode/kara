@@ -75,6 +75,8 @@ exports.createStudent = async (req, res) => {
     nrcNumber,
     parentFullName,
     parentPhone,
+    grade,
+    examNumber,
   } = req.body;
 
   try {
@@ -170,6 +172,8 @@ exports.createStudent = async (req, res) => {
           enrollmentNo,
           classId: classId || undefined,
           parentId,
+          grade: grade ? parseInt(grade, 10) : undefined,
+          examNumber: examNumber || undefined,
         },
         include: {
           user: { include: { profile: true } },
@@ -214,6 +218,8 @@ exports.updateStudent = async (req, res) => {
     nrcNumber,
     parentFullName,
     parentPhone,
+    grade,
+    examNumber,
   } = req.body;
 
   try {
@@ -317,6 +323,8 @@ exports.updateStudent = async (req, res) => {
           ...(enrollmentNo && { enrollmentNo }),
           ...(classId !== undefined && { classId: classId || null }),
           ...(parentId && { parentId }),
+          ...(grade !== undefined && { grade: grade ? parseInt(grade, 10) : null }),
+          ...(examNumber !== undefined && { examNumber: examNumber || null }),
         },
         include: {
           user: { include: { profile: true } },
