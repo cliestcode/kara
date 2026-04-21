@@ -429,7 +429,7 @@ function Layout() {
                     {notifications.length > 0 && (
                       <button
                         className="text-xs text-red-500 hover:underline ml-2"
-                        onClick={() => setNotifications([])}
+                        onClick={clearAllNotifs}
                       >
                         Clear All
                       </button>
@@ -447,27 +447,33 @@ function Layout() {
                         className="px-4 py-3 flex items-start gap-2 hover:bg-gray-50 group"
                       >
                         <div className="flex-1">
-                          <div className="text-sm text-gray-800">
-                            {notif.text}
+                          <div className="text-sm font-medium text-gray-800">
+                            {notif.title}
                           </div>
+                          {notif.body && (
+                            <div className="text-xs text-gray-500 mt-0.5 line-clamp-2">
+                              {notif.body}
+                            </div>
+                          )}
                           <div className="text-xs text-gray-400 mt-1">
-                            {notif.time}
+                            {new Date(notif.createdAt).toLocaleDateString()}
                           </div>
-                          <button
-                            className="mt-2 text-xs text-blue-600 hover:underline"
-                            onClick={() => alert(`Notification: ${notif.text}`)}
-                          >
-                            View
-                          </button>
+                          {notif.link && (
+                            <Link
+                              to={notif.link}
+                              className="mt-1 text-xs text-[#E89500] hover:underline"
+                              onClick={() => setNotifOpen(false)}
+                            >
+                              View →
+                            </Link>
+                          )}
                         </div>
                         <button
                           className="ml-2 p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition"
-                          title="Delete notification"
+                          title="Dismiss"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setNotifications((prev) =>
-                              prev.filter((n) => n.id !== notif.id),
-                            );
+                            dismissNotif(notif.id);
                           }}
                         >
                           <X size={14} />
@@ -475,10 +481,18 @@ function Layout() {
                       </li>
                     ))}
                   </ul>
-                  <div className="p-2 text-center text-xs text-gray-500">
-                    {notifications.length === 0
-                      ? "You're all caught up!"
-                      : "View all notifications"}
+                  <div className="p-2 text-center text-xs">
+                    {notifications.length === 0 ? (
+                      <span className="text-gray-400">You're all caught up!</span>
+                    ) : (
+                      <Link
+                        to="/notifications"
+                        className="text-[#E89500] hover:underline"
+                        onClick={() => setNotifOpen(false)}
+                      >
+                        View all notifications
+                      </Link>
+                    )}
                   </div>
                 </div>
               )}
